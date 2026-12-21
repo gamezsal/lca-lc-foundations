@@ -41,4 +41,4 @@ cd lca-lc-foundations
 - **`notebooks/module-1/1.5_personal_chef.py`:** Switched to **Google Gemini (`gemini-3.1-flash-lite`)** via `ChatGoogleGenerativeAI` and removed the manual `InMemorySaver()` checkpointer so LangGraph Server handles persistence automatically in Studio.
 - **`notebooks/module-1/langgraph.json`:** Configured graph entry point (`./1.5_personal_chef.py:agent`) and `.env` path (`../../.env`) to launch locally with `uv run langgraph dev`.
 
-![Personal Chef Agent running in LangSmith Studio](./notebooks/module-1/resources/langsmith-studio-personal-chef.png)
+![Personal Chef Agent running in LangSmith Studio](./resources/langsmith-studio-personal-chef.jpg)
