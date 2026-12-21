@@ -25,10 +25,18 @@ Return recipe suggestions and eventually the recipe instructions to the user, if
 
 """
 
+### Option B: Google Gemini (Local Setup)
+
 from langchain.agents import create_agent
+from langchain_google_genai import ChatGoogleGenerativeAI
+#from langgraph.checkpoint.memory import InMemorySaver
+
+model = ChatGoogleGenerativeAI(model="gemini-3.1-flash-lite")
 
 agent = create_agent(
-    model="gpt-5-nano",
+    model=model,
     tools=[web_search],
-    system_prompt=system_prompt
+    system_prompt=system_prompt,
+    #checkpointer=InMemorySaver()
+
 )
