@@ -42,3 +42,22 @@ cd lca-lc-foundations
 - **`notebooks/module-1/langgraph.json`:** Configured graph entry point (`./1.5_personal_chef.py:agent`) and `.env` path (`../../.env`) to launch locally with `uv run langgraph dev`.
 
 ![Personal Chef Agent running in LangSmith Studio](./notebooks/module-1/resources/langsmith-studio-personal-chef.png)
+
+## Module 2: Advanced Agent
+
+Built and traced multi-tool, stateful, and multi-agent workflows in Python using **LangChain**, **LangGraph**, **Gemini (`gemini-3.1-flash-lite`)**, and **LangSmith** observability.
+
+### Highlights & Notebooks
+* **`2.1_mcp.ipynb`** — Connected local `stdio`, time, and remote `streamable_http` MCP servers (`Lumify` with Bearer auth from `.env`).
+* **`2.2_runtime_context.ipynb`** — Passed typed runtime context (`ColourContext`) into agent tools using `ToolRuntime`.
+* **`2.2_state.ipynb`** — Read and updated custom `AgentState` (`CustomState`) across turns with `InMemorySaver` and `Command`.
+* **`2.3_multi_agent.ipynb`** — Wrapped specialized math subagents as callable tools for a coordinating `main_agent`.
+* **`2.4_wedding_planners.ipynb`** — End-to-end multi-agent wedding coordinator (`London → Paris`, `100` guests, `jazz`) delegating in parallel to:
+  * **Travel Agent** (`web_search` via Tavily, replacing the unavailable Kiwi MCP endpoint)
+  * **Venue Agent** (`web_search` via Tavily)
+  * **Playlist Agent** (`query_playlist_db` against SQLite `Chinook.db`)
+
+### LangSmith Trace — Multi-Agent Wedding Orchestration
+Coordinator updates shared `WeddingState` first, then fans out to all three subagents (`search_flights`, `search_venues`, `suggest_playlist`) before synthesizing the final plan (`8.41s` latency, `17.55K` tokens, `$0.006897` cost).
+
+![LangSmith Multi-Agent Wedding Orchestration](./notebooks/module-1/resources/langsmith-multiagent-wedding-orchestration.png)
