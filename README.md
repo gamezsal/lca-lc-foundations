@@ -39,7 +39,7 @@ cd lca-lc-foundations
 
 #### Local Changes (`langgraph.json` & `1.5_personal_chef.py`)
 - **`notebooks/module-1/1.5_personal_chef.py`:** Switched to **Google Gemini (`gemini-3.1-flash-lite`)** via `ChatGoogleGenerativeAI` and removed the manual `InMemorySaver()` checkpointer so LangGraph Server handles persistence automatically in Studio.
-- **`notebooks/module-1/langgraph.json`:** Configured graph entry point (`./1.5_personal_chef.py:agent`) and `.env` path (`../../.env`) to launch locally with `uv run langgraph dev`.
+
 
 ![Personal Chef Agent running in LangSmith Studio](./notebooks/module-1/resources/langsmith-studio-personal-chef.png)
 
@@ -58,6 +58,6 @@ Built and traced multi-tool, stateful, and multi-agent workflows in Python using
   * **Playlist Agent** (`query_playlist_db` against SQLite `Chinook.db`)
 
 ### LangSmith Trace — Multi-Agent Wedding Orchestration
-Coordinator updates shared `WeddingState` first, then fans out to all three subagents (`search_flights`, `search_venues`, `suggest_playlist`) before synthesizing the final plan (`8.41s` latency, `17.55K` tokens, `$0.006897` cost).
+Coordinator updates shared `WeddingState` first, then fans out to all three subagents (`search_flights`, `search_venues`, `suggest_playlist`) 
 
 ![LangSmith Multi-Agent Wedding Orchestration](./notebooks/module-1/resources/langsmith-multiagent-wedding-orchestration.png)
