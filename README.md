@@ -61,3 +61,28 @@ Built and traced multi-tool, stateful, and multi-agent workflows in Python using
 Coordinator updates shared `WeddingState` first, then fans out to all three subagents (`search_flights`, `search_venues`, `suggest_playlist`) 
 
 ![LangSmith Multi-Agent Wedding Orchestration](./notebooks/module-1/resources/langsmith-multiagent-wedding-orchestration.png)
+
+## Module 3: Production-Ready Agent
+
+Built and traced production-ready agent workflows with middleware, human-in-the-loop approvals, dynamic runtime adaptation, and **Google Gemini (`gemini-3.1-flash-lite` & `gemini-3.8-flash`)** via **LangChain**, **LangGraph**, and **LangSmith** observability.
+
+### Highlights & Notebooks
+* **`3.2_managing_messages-gemini.ipynb`** — Managed long conversation histories using `SummarizationMiddleware` (token-triggered summarization) and `@before_agent` trimming with `RemoveMessage` (`google_genai:gemini-3.1-flash-lite`).
+* **`3.3_hitl-gemini.ipynb`** — Implemented human-in-the-loop execution pauses for **Approve**, **Reject**, and **Edit** workflows using `HumanInTheLoopMiddleware` and `Command(resume=...)`.
+* **`3.4_dynamic_models-gemini.ipynb`** — Dynamically switched between `gemini-3.1-flash-lite` (short conversations) and `gemini-3.8-flash` (when `message_count > 10`) using `@wrap_model_call`.
+* **`3.4_dynamic_prompts-gemini.ipynb`** — Adapted system prompts at runtime based on typed `LanguageContext` using `@dynamic_prompt`.
+* **`3.4_dynamic_tools-gemini.ipynb`** — Dynamically filtered available tools (`web_search` vs. `sql_query`) based on `UserRole` runtime context via `@wrap_model_call`.
+* **`3.5_email_agent-gemini.ipynb` & `3.5_email_agent-gemini.py`** — End-to-end authenticated Email Assistant combining:
+  * **Authentication Gate** (`authenticate` tool updating `AuthenticatedState` via `Command`)
+  * **Dynamic Tools & Prompts** (unlocking `check_inbox` and `send_email` only after authentication)
+  * **Human-in-the-Loop Approval** (interrupting on `send_email` before sending)
+
+### LangSmith Trace — Dynamic Agents Middleware Tool Calling
+Dynamic middleware intercepting model calls to swap models, system prompts, and role-based tools at runtime.
+
+![LangSmith Dynamic Agents Middleware Tool Calling](./notebooks/module-1/resources/langsmith-dymanic-agents-middleware-tool-calling.png)
+
+### LangSmith Trace — Email Agent Project (Middleware & Tool Calling)
+Full authenticated flow showing login, inbox check, draft generation, and human-in-the-loop approval before `send_email`.
+
+![LangChain Email Agent with Middleware and Tool Calling](./notebooks/module-3/resources/langchain-email-agent-with-middleware-tool-calling-project.png)
